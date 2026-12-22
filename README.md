@@ -36,6 +36,8 @@ Production environment variables (set in Vercel, never committed):
 
 `VITE_*` variables are embedded at build time, so redeploy the frontend after changing them. No LLM key is configured in the hosted deployment; the semantic evaluator runs in its labelled offline heuristic mode. The hosted demo token is intentionally shipped to the browser and is not production authentication.
 
+Both Vercel projects are connected to the `main` branch of the GitHub repository, so a push to `main` triggers a production deployment of each project from its configured root directory (`backend` or `frontend`).
+
 Manual redeploy:
 
 ```powershell
