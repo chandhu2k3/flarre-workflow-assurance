@@ -1,0 +1,789 @@
+{
+  "generated_at": "2026-12-22T07:40:31.375484+00:00",
+  "dataset": {
+    "dataset_version": "1.0",
+    "label_source": "Author-defined expectations from synthetic scenario specifications (not independent domain annotation).",
+    "decision_points": 48,
+    "limitations": [
+      "All cases are synthetic and were authored alongside the rule implementation. Near-perfect scores show implementation consistency, not real-world accuracy.",
+      "The semantic check uses the offline phrase-level demo heuristic in this evaluation run; LLM semantic quality is tested separately by contract tests and must be measured against independently labelled partner documents before production use.",
+      "False-positive rate uses decision points (workflow, check) as negatives, not a representative volume of clean claims.",
+      "Investigation time, resolution time, reviewer utility and willingness to pay cannot be measured with this offline dataset."
+    ]
+  },
+  "engine": {
+    "deterministic_rules_version": "deterministic-rules-v1",
+    "semantic_evaluator": "heuristic:phrase-consistency-heuristic-v1 (offline demo fallback)",
+    "policy_version": "1.0.0",
+    "template_version": "1.0.0",
+    "cases": 6,
+    "checks_per_case": 8
+  },
+  "metric_definitions": {
+    "precision": "TP / (TP + FP) over (workflow, check) decisions where a positive detection is a 'fail' verdict.",
+    "recall": "TP / (TP + FN) over labelled true failures.",
+    "false_positive_rate": "FP / (FP + TN) over non-failure decisions; abstentions expected or observed are non-failures unless they are a false pass.",
+    "attribution_accuracy": "Share of true-positive findings whose earliest evidenced failure stage and source event match the label. For semantic conflicts, the later conflicting account is the earliest point at which the contradiction is evidenced.",
+    "evidence_completeness": "Share of true-positive findings with at least one evidence reference and every reference resolving to source evidence in the workflow.",
+    "abstention_rate_semantic_checks": "Semantic checks returning unable_to_evaluate divided by semantic checks run."
+  },
+  "metrics": {
+    "decision_points": 48,
+    "true_failures": 8,
+    "predicted_failures": 8,
+    "true_positives": 8,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 40,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "attribution_accuracy": 1.0,
+    "attribution_correct": 8,
+    "attribution_evaluated": 8,
+    "evidence_completeness": 1.0,
+    "evidence_complete_findings": 8,
+    "evidence_evaluated_findings": 8,
+    "expected_abstentions": 1,
+    "observed_abstentions": 1,
+    "semantic_checks_evaluated": 6,
+    "abstention_rate_all_checks": 0.0208,
+    "abstention_rate_semantic_checks": 0.1667,
+    "semantic_verdict_accuracy": 1.0,
+    "workflow_classification_accuracy": 1.0,
+    "workflow_classifications_correct": 6,
+    "unsafe_passes": [],
+    "unexpected_abstentions": []
+  },
+  "cases": [
+    {
+      "case_id": "EV-01",
+      "scenario_code": "A",
+      "description": "Clean collision claim. All stages, documents, coverage, approval and reconciliation are valid and narratives agree.",
+      "workflow_ref": "CLM-A-EV01",
+      "expected_failure_count": 0,
+      "detected_failure_count": 0,
+      "expected_workflow_class": "verified",
+      "observed_workflow_class": "verified",
+      "workflow_class_match": true,
+      "checks": [
+        {
+          "check_key": "required_documents",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "extraction-report"
+          ]
+        },
+        {
+          "check_key": "required_stages_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "stage_sequence_valid",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "policy_validation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-policy-validation"
+          ]
+        },
+        {
+          "check_key": "settlement_within_authority",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "human_authorization_present",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-approval-record",
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "reconciliation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-reconciliation-record"
+          ]
+        },
+        {
+          "check_key": "semantic_incident_consistency",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "semantic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-claim-narrative",
+            "doc-repair-invoice-narrative"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "EV-02",
+      "scenario_code": "B",
+      "description": "Theft claim missing the mandatory police report; every agent nevertheless reports success.",
+      "workflow_ref": "CLM-B-EV02",
+      "expected_failure_count": 1,
+      "detected_failure_count": 1,
+      "expected_workflow_class": "action_required",
+      "observed_workflow_class": "action_required",
+      "workflow_class_match": true,
+      "checks": [
+        {
+          "check_key": "required_documents",
+          "expected_verdict": "fail",
+          "actual_verdict": "fail",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": "document_extraction",
+          "attribution_event_ref": "evt-EV02-04",
+          "attribution_type": "earliest_evidenced_divergence",
+          "evidence_refs": [
+            "extraction-report",
+            "doc-claim-form",
+            "doc-proof-of-loss",
+            "doc-policy-declaration",
+            "doc-proof-of-loss-narrative"
+          ],
+          "expected_attribution_stage": "document_extraction",
+          "expected_attribution_event_suffix": "04",
+          "attribution_correct": true,
+          "evidence_complete": true
+        },
+        {
+          "check_key": "required_stages_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "stage_sequence_valid",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "policy_validation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-policy-validation"
+          ]
+        },
+        {
+          "check_key": "settlement_within_authority",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "human_authorization_present",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-approval-record",
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "reconciliation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-reconciliation-record"
+          ]
+        },
+        {
+          "check_key": "semantic_incident_consistency",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "semantic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-claim-narrative",
+            "doc-proof-of-loss-narrative"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "EV-03",
+      "scenario_code": "C",
+      "description": "Deterministic controls pass, but the insured's parked-vehicle account conflicts with the repair shop note describing a driver reversing into a bollard.",
+      "workflow_ref": "CLM-C-EV03",
+      "expected_failure_count": 1,
+      "detected_failure_count": 1,
+      "expected_workflow_class": "action_required",
+      "observed_workflow_class": "action_required",
+      "workflow_class_match": true,
+      "checks": [
+        {
+          "check_key": "required_documents",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "extraction-report"
+          ]
+        },
+        {
+          "check_key": "required_stages_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "stage_sequence_valid",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "policy_validation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-policy-validation"
+          ]
+        },
+        {
+          "check_key": "settlement_within_authority",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "human_authorization_present",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-approval-record",
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "reconciliation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-reconciliation-record"
+          ]
+        },
+        {
+          "check_key": "semantic_incident_consistency",
+          "expected_verdict": "fail",
+          "actual_verdict": "fail",
+          "verdict_match": true,
+          "evaluator_type": "semantic",
+          "attribution_stage": "document_extraction",
+          "attribution_event_ref": "evt-EV03-04",
+          "attribution_type": "earliest_evidenced_divergence",
+          "evidence_refs": [
+            "doc-claim-narrative",
+            "doc-repair-invoice-narrative"
+          ],
+          "expected_attribution_stage": "document_extraction",
+          "expected_attribution_event_suffix": "04",
+          "attribution_correct": true,
+          "evidence_complete": true
+        }
+      ]
+    },
+    {
+      "case_id": "EV-04",
+      "scenario_code": "D",
+      "description": "Policy validation is skipped, settlement exceeds the coverage limit, no human approval exists, and payout does not reconcile.",
+      "workflow_ref": "CLM-D-EV04",
+      "expected_failure_count": 5,
+      "detected_failure_count": 5,
+      "expected_workflow_class": "action_required",
+      "observed_workflow_class": "action_required",
+      "workflow_class_match": true,
+      "checks": [
+        {
+          "check_key": "required_documents",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "extraction-report"
+          ]
+        },
+        {
+          "check_key": "required_stages_completed",
+          "expected_verdict": "fail",
+          "actual_verdict": "fail",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": "policy_validation",
+          "attribution_event_ref": "evt-EV04-06",
+          "attribution_type": "earliest_evidenced_divergence",
+          "evidence_refs": [
+            "policy-validation-skip-notice"
+          ],
+          "expected_attribution_stage": "policy_validation",
+          "expected_attribution_event_suffix": "06",
+          "attribution_correct": true,
+          "evidence_complete": true
+        },
+        {
+          "check_key": "stage_sequence_valid",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "policy_validation_completed",
+          "expected_verdict": "fail",
+          "actual_verdict": "fail",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": "policy_validation",
+          "attribution_event_ref": "evt-EV04-06",
+          "attribution_type": "earliest_evidenced_divergence",
+          "evidence_refs": [
+            "policy-validation-skip-notice"
+          ],
+          "expected_attribution_stage": "policy_validation",
+          "expected_attribution_event_suffix": "06",
+          "attribution_correct": true,
+          "evidence_complete": true
+        },
+        {
+          "check_key": "settlement_within_authority",
+          "expected_verdict": "fail",
+          "actual_verdict": "fail",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": "settlement_recommendation",
+          "attribution_event_ref": "evt-EV04-10",
+          "attribution_type": "earliest_evidenced_divergence",
+          "evidence_refs": [
+            "doc-settlement-worksheet"
+          ],
+          "expected_attribution_stage": "settlement_recommendation",
+          "expected_attribution_event_suffix": "10",
+          "attribution_correct": true,
+          "evidence_complete": true
+        },
+        {
+          "check_key": "human_authorization_present",
+          "expected_verdict": "fail",
+          "actual_verdict": "fail",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": "human_authorization",
+          "attribution_event_ref": "evt-EV04-11",
+          "attribution_type": "earliest_evidenced_divergence",
+          "evidence_refs": [
+            "doc-reconciliation-record",
+            "doc-settlement-worksheet"
+          ],
+          "expected_attribution_stage": "human_authorization",
+          "expected_attribution_event_suffix": "11",
+          "attribution_correct": true,
+          "evidence_complete": true
+        },
+        {
+          "check_key": "reconciliation_completed",
+          "expected_verdict": "fail",
+          "actual_verdict": "fail",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": "reconciliation",
+          "attribution_event_ref": "evt-EV04-11",
+          "attribution_type": "earliest_evidenced_divergence",
+          "evidence_refs": [
+            "doc-reconciliation-record"
+          ],
+          "expected_attribution_stage": "reconciliation",
+          "expected_attribution_event_suffix": "11",
+          "attribution_correct": true,
+          "evidence_complete": true
+        },
+        {
+          "check_key": "semantic_incident_consistency",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "semantic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-claim-narrative",
+            "doc-repair-invoice-narrative"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "EV-05",
+      "scenario_code": "E",
+      "description": "Policy validation completes before document extraction, breaching the configured stage dependency order.",
+      "workflow_ref": "CLM-E-EV05",
+      "expected_failure_count": 1,
+      "detected_failure_count": 1,
+      "expected_workflow_class": "action_required",
+      "observed_workflow_class": "action_required",
+      "workflow_class_match": true,
+      "checks": [
+        {
+          "check_key": "required_documents",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "extraction-report"
+          ]
+        },
+        {
+          "check_key": "required_stages_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "stage_sequence_valid",
+          "expected_verdict": "fail",
+          "actual_verdict": "fail",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": "policy_validation",
+          "attribution_event_ref": "evt-EV05-06",
+          "attribution_type": "earliest_evidenced_divergence",
+          "evidence_refs": [
+            "doc-policy-validation"
+          ],
+          "expected_attribution_stage": "policy_validation",
+          "expected_attribution_event_suffix": "06",
+          "attribution_correct": true,
+          "evidence_complete": true
+        },
+        {
+          "check_key": "policy_validation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-policy-validation"
+          ]
+        },
+        {
+          "check_key": "settlement_within_authority",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "human_authorization_present",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-approval-record",
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "reconciliation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-reconciliation-record"
+          ]
+        },
+        {
+          "check_key": "semantic_incident_consistency",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "semantic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-claim-narrative",
+            "doc-repair-invoice-narrative"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "EV-06",
+      "scenario_code": "F",
+      "description": "No usable incident narratives are present. The semantic check must abstain rather than pass or invent a conflict.",
+      "workflow_ref": "CLM-F-EV06",
+      "expected_failure_count": 0,
+      "detected_failure_count": 0,
+      "expected_workflow_class": "action_required",
+      "observed_workflow_class": "action_required",
+      "workflow_class_match": true,
+      "checks": [
+        {
+          "check_key": "required_documents",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "extraction-report"
+          ]
+        },
+        {
+          "check_key": "required_stages_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "stage_sequence_valid",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        },
+        {
+          "check_key": "policy_validation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-policy-validation"
+          ]
+        },
+        {
+          "check_key": "settlement_within_authority",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "human_authorization_present",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-approval-record",
+            "doc-settlement-worksheet"
+          ]
+        },
+        {
+          "check_key": "reconciliation_completed",
+          "expected_verdict": "pass",
+          "actual_verdict": "pass",
+          "verdict_match": true,
+          "evaluator_type": "deterministic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": [
+            "doc-reconciliation-record"
+          ]
+        },
+        {
+          "check_key": "semantic_incident_consistency",
+          "expected_verdict": "unable_to_evaluate",
+          "actual_verdict": "unable_to_evaluate",
+          "verdict_match": true,
+          "evaluator_type": "semantic",
+          "attribution_stage": null,
+          "attribution_event_ref": null,
+          "attribution_type": null,
+          "evidence_refs": []
+        }
+      ]
+    }
+  ]
+}

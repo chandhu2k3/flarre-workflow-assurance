@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: flarre-assurance-db
+    environment:
+      POSTGRES_USER: flarre
+      POSTGRES_PASSWORD: flarre
+      POSTGRES_DB: flarre_assurance
+      TZ: UTC
+    ports:
+      - "5433:5432"
+    volumes:
+      - assurance_pgdata:/var/lib/postgresql/data
+      - ./infra/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flarre -d flarre_assurance"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  assurance_pgdata:
