@@ -171,8 +171,10 @@ else:
         return {
             "name": settings.app_name,
             "version": settings.app_version,
-            "status": "api_only",
-            "message": "Frontend build not found. Run the Vite dev server or build the frontend into frontend/dist.",
+            "status": "api",
+            "message": "This is the Flarre Workflow Assurance API. The web console is deployed separately.",
+            "web_console": settings.web_console_url,
             "docs": "/docs",
             "health": "/health",
+            "api_base": API_PREFIX,
         }

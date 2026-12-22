@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     app_name: str = "Flarre Workflow Assurance"
     app_version: str = "0.1.0"
     app_env: str = "development"
+    web_console_url: str = "https://flarre-workflow-assurance.vercel.app"
     database_url: str = "postgresql+psycopg://flarre:flarre@127.0.0.1:5433/flarre_assurance"
     test_database_url: str = "postgresql+psycopg://flarre:flarre@127.0.0.1:5433/flarre_assurance_test"
     db_pool_size: int = Field(default=3, ge=1, le=20)
