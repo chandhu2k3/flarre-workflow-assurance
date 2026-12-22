@@ -32,9 +32,9 @@ Production environment variables (set in Vercel, never committed):
 | Project | Variables |
 |---|---|
 | API | `DATABASE_URL` (injected by the Neon integration), `DEMO_API_TOKEN`, `CORS_ORIGINS=*`, `APP_ENV=production`, `SEMANTIC_EVALUATOR_MODE=auto`, `DEFAULT_TENANT_SLUG=flarre-demo` |
-| Frontend | `VITE_API_BASE=https://flarre-workflow-assurance-api.vercel.app/api/v1`, `VITE_DEMO_TOKEN` (must match the API's `DEMO_API_TOKEN`) |
+| Frontend | `VITE_API_BASE=/api/v1`, `VITE_DEMO_TOKEN` (must match the API's `DEMO_API_TOKEN`) |
 
-`VITE_*` variables are embedded at build time, so redeploy the frontend after changing them. No LLM key is configured in the hosted deployment; the semantic evaluator runs in its labelled offline heuristic mode. The hosted demo token is intentionally shipped to the browser and is not production authentication.
+The frontend project rewrites `/api/*` to the API project (`frontend/vercel.json`), so the browser uses a single origin and all console requests go to `https://flarre-workflow-assurance.vercel.app/api/v1/*`. The API remains directly reachable at its own Vercel URL for health checks and OpenAPI docs. `VITE_*` variables are embedded at build time, so redeploy the frontend after changing them. No LLM key is configured in the hosted deployment; the semantic evaluator runs in its labelled offline heuristic mode. The hosted demo token is intentionally shipped to the browser and is not production authentication.
 
 Both Vercel projects are connected to the `main` branch of the GitHub repository, so a push to `main` triggers a production deployment of each project from its configured root directory (`backend` or `frontend`).
 
