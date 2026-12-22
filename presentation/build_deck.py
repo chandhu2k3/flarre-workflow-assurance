@@ -303,6 +303,7 @@ def slide_01_title(prs):
         line_spacing=1.12,
     )
     add_text(slide, M, 5.62, 7.2, 0.3, "Product and working prototype  ·  P&C insurance claims", size=11, color=INK, bold=True)
+    add_text(slide, M, 5.98, 7.2, 0.3, "Live demo: https://flarre-workflow-assurance.vercel.app", size=10, color=ACCENT, bold=True)
     add_text(slide, M, 6.72, 7.2, 0.45, "Concept prototype. All claims, policies, documents and payouts are synthetic.\nRules are illustrative configuration, not legal or claims-handling advice.", size=8.5, color=GRAY, line_spacing=1.15)
 
     add_text(slide, panel_x + 0.55, 0.72, 3.6, 0.25, "THE CLAIM TRANSACTION", size=8.5, color=DARK_PANEL_MUTED, bold=True, spc=120)
@@ -963,8 +964,8 @@ def slide_16_close(prs):
     add_line(slide, M, 4.4, 7.5, 4.4, color=LINE, width=0.75)
     proof = [
         ("Working prototype", "React, TypeScript, FastAPI, PostgreSQL. Four demo scenarios, eight checks, human review, audit chain."),
-        ("Verified locally", "52 backend tests. 14 browser checks. 18 semantic contract tests. Offline evaluation script."),
-        ("Run it", "./scripts/setup.ps1  then  ./scripts/dev.ps1\nOpen http://127.0.0.1:8000"),
+        ("Verified", "52 backend tests. 14 browser checks. 18 semantic contract tests. Offline evaluation script. Tested locally and on Vercel."),
+        ("Live demo", "https://flarre-workflow-assurance.vercel.app\nCode: github.com/chandhu2k3/flarre-workflow-assurance"),
     ]
     y = 4.62
     for heading, body in proof:
@@ -987,6 +988,11 @@ def slide_16_close(prs):
 
 def build():
     prs = Presentation()
+    prs.core_properties.title = "Workflow Assurance - Flarre AI Innovation Challenge 2026"
+    prs.core_properties.subject = "AI-assisted outcome verification for multi-agent insurance claims workflows"
+    prs.core_properties.author = "chandhu2k3"
+    prs.core_properties.keywords = "Flarre, workflow assurance, insurance claims, AI verification, FastAPI, React"
+    prs.core_properties.comments = "Live demo: https://flarre-workflow-assurance.vercel.app | Code: https://github.com/chandhu2k3/flarre-workflow-assurance"
     prs.slide_width = Inches(SLIDE_W)
     prs.slide_height = Inches(SLIDE_H)
     slide_01_title(prs)
